@@ -1,0 +1,244 @@
+{
+ "n_train": 8000,
+ "n_test": 2000,
+ "churn_train": 0.20375,
+ "churn_test": 0.2035,
+ "features": [
+  "CreditScore",
+  "Age",
+  "Tenure",
+  "Balance",
+  "NumOfProducts",
+  "HasCrCard",
+  "IsActiveMember",
+  "EstimatedSalary",
+  "BalanceSalaryRatio",
+  "ProductDensity",
+  "Engagement_Products",
+  "Age_Tenure",
+  "TenureAgeRatio",
+  "Geography_France",
+  "Geography_Germany",
+  "Geography_Spain",
+  "Gender_Female",
+  "Gender_Male"
+ ],
+ "models": [
+  {
+   "model": "Logistic Regression",
+   "cv_auc": 0.7681766524448381,
+   "cv_auc_sd": 0.020821126123073373,
+   "threshold": 0.2799999999999999,
+   "@0.5": {
+    "accuracy": 0.813,
+    "precision": 0.6240601503759399,
+    "recall": 0.20393120393120392,
+    "f1": 0.3074074074074074
+   },
+   "@tuned": {
+    "accuracy": 0.783,
+    "precision": 0.47326732673267324,
+    "recall": 0.5872235872235873,
+    "f1": 0.5241228070175439
+   },
+   "test_auc": 0.7769479803378108
+  },
+  {
+   "model": "Decision Tree",
+   "cv_auc": 0.8295754639751134,
+   "cv_auc_sd": 0.010209897155850899,
+   "threshold": 0.32999999999999985,
+   "@0.5": {
+    "accuracy": 0.8555,
+    "precision": 0.7892156862745098,
+    "recall": 0.3955773955773956,
+    "f1": 0.5270049099836334
+   },
+   "@tuned": {
+    "accuracy": 0.859,
+    "precision": 0.7090301003344481,
+    "recall": 0.5208845208845209,
+    "f1": 0.6005665722379604
+   },
+   "test_auc": 0.846382592145304
+  },
+  {
+   "model": "Random Forest",
+   "cv_auc": 0.8567007926341844,
+   "cv_auc_sd": 0.010378487624818274,
+   "threshold": 0.3199999999999999,
+   "@0.5": {
+    "accuracy": 0.869,
+    "precision": 0.8138528138528138,
+    "recall": 0.4619164619164619,
+    "f1": 0.5893416927899686
+   },
+   "@tuned": {
+    "accuracy": 0.8465,
+    "precision": 0.6269035532994924,
+    "recall": 0.6068796068796068,
+    "f1": 0.616729088639201
+   },
+   "test_auc": 0.8635738974722027
+  },
+  {
+   "model": "Gradient Boosting",
+   "cv_auc": 0.8626814246227041,
+   "cv_auc_sd": 0.007558894771710831,
+   "threshold": 0.29999999999999993,
+   "@0.5": {
+    "accuracy": 0.8705,
+    "precision": 0.7936507936507936,
+    "recall": 0.4914004914004914,
+    "f1": 0.6069802731411229
+   },
+   "@tuned": {
+    "accuracy": 0.8445,
+    "precision": 0.6126760563380281,
+    "recall": 0.6412776412776413,
+    "f1": 0.6266506602641057
+   },
+   "test_auc": 0.8692097336165133
+  },
+  {
+   "model": "XGBoost",
+   "cv_auc": 0.8618254663828722,
+   "cv_auc_sd": 0.009288879093275694,
+   "threshold": 0.3199999999999999,
+   "@0.5": {
+    "accuracy": 0.8685,
+    "precision": 0.7834645669291339,
+    "recall": 0.48894348894348894,
+    "f1": 0.6021180030257186
+   },
+   "@tuned": {
+    "accuracy": 0.8435,
+    "precision": 0.6108490566037735,
+    "recall": 0.6363636363636364,
+    "f1": 0.6233453670276775
+   },
+   "test_auc": 0.8613713867951155
+  }
+ ],
+ "best": "Gradient Boosting",
+ "best_threshold": 0.29999999999999993,
+ "cm": [
+  [
+   1428,
+   165
+  ],
+  [
+   146,
+   261
+  ]
+ ],
+ "fpr": 0.10357815442561205,
+ "fp": 165,
+ "fn": 146,
+ "tp": 261,
+ "tn": 1428,
+ "top_decile_capture": 0.4275184275184275,
+ "top_decile_rate": 0.87,
+ "bands": [
+  {
+   "b": "Low (<20%)",
+   "size": 1379,
+   "mean": 0.06889050036258158
+  },
+  {
+   "b": "Medium (20-50%)",
+   "size": 369,
+   "mean": 0.3035230352303523
+  },
+  {
+   "b": "High (50%+)",
+   "size": 252,
+   "mean": 0.7936507936507936
+  }
+ ],
+ "perm_importance": {
+  "Age": 0.1162,
+  "NumOfProducts": 0.1089,
+  "Geography_Germany": 0.0183,
+  "Balance": 0.0158,
+  "Engagement_Products": 0.0106,
+  "IsActiveMember": 0.0087,
+  "BalanceSalaryRatio": 0.0084,
+  "Gender_Male": 0.0029,
+  "Gender_Female": 0.0024,
+  "Age_Tenure": 0.0023,
+  "CreditScore": 0.002,
+  "Tenure": 0.0019,
+  "Geography_Spain": -0.0,
+  "Geography_France": -0.0,
+  "HasCrCard": -0.0002,
+  "TenureAgeRatio": -0.0002,
+  "ProductDensity": -0.0005,
+  "EstimatedSalary": -0.0011
+ },
+ "shap_mean_abs": {
+  "NumOfProducts": 0.7682,
+  "Age": 0.7274,
+  "Geography_Germany": 0.2402,
+  "Engagement_Products": 0.191,
+  "IsActiveMember": 0.1624,
+  "BalanceSalaryRatio": 0.1285,
+  "Balance": 0.1144,
+  "Gender_Male": 0.1128,
+  "Gender_Female": 0.1003,
+  "EstimatedSalary": 0.0861,
+  "CreditScore": 0.067,
+  "TenureAgeRatio": 0.0531,
+  "Age_Tenure": 0.0466,
+  "Tenure": 0.035,
+  "ProductDensity": 0.0325,
+  "Geography_France": 0.0169,
+  "Geography_Spain": 0.0122,
+  "HasCrCard": 0.0121
+ },
+ "lr_odds": {
+  "Tenure": 13.596,
+  "Age": 2.035,
+  "Engagement_Products": 1.317,
+  "Geography_Germany": 1.271,
+  "BalanceSalaryRatio": 1.172,
+  "Balance": 1.171,
+  "Gender_Female": 1.14,
+  "EstimatedSalary": 1.053,
+  "ProductDensity": 1.017,
+  "HasCrCard": 0.97,
+  "CreditScore": 0.918,
+  "Geography_Spain": 0.914,
+  "Geography_France": 0.878,
+  "Gender_Male": 0.877,
+  "NumOfProducts": 0.861,
+  "IsActiveMember": 0.482,
+  "Age_Tenure": 0.282,
+  "TenureAgeRatio": 0.174
+ },
+ "scenarios": {
+  "Base (inactive, 1 product, age 50, Germany)": 0.8432188564489392,
+  "Becomes active": 0.6213065094491452,
+  "Holds 2 products": 0.5761233427232623,
+  "Active + 2 products": 0.32066615383018887,
+  "Holds 3 products": 0.9456696940269359,
+  "Moves to France": 0.5877318183811754
+ },
+ "base_profile": {
+  "CreditScore": 650,
+  "Geography": "Germany",
+  "Gender": "Female",
+  "Age": 50,
+  "Tenure": 5,
+  "Balance": 120000.0,
+  "NumOfProducts": 1,
+  "HasCrCard": 1,
+  "IsActiveMember": 0,
+  "EstimatedSalary": 100000.0
+ },
+ "group_auc": {
+  "behaviour_only": 0.7724712385729335,
+  "demographic_only": 0.77259385733962,
+  "all": 0.8692097336165133
+ }
+}
